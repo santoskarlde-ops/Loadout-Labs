@@ -7,7 +7,7 @@ A Gunsmith-style interface replacement for the TaCZ weapon refit screen. Loadout
 ![Java](https://img.shields.io/badge/Java-17-blue)
 ![License](https://img.shields.io/badge/License-MIT-lightgrey)
 
-**Current source version:** 1.0.37
+**Current version:** 1.0.0
 
 Loadout Lab is a client-side mod. TaCZ 1.2.0 or newer is required. The mod is optional on servers; installing it on both client and server enables supported camo sharing between players who have the mod.
 
@@ -41,7 +41,7 @@ Loadout Lab is a client-side mod. TaCZ 1.2.0 or newer is required. The mod is op
 
 1. Install Minecraft 1.20.1 with Forge 47.x.
 2. Install TaCZ 1.2.0 or newer.
-3. Download the Loadout Lab JAR from the repository's Releases page when a release is available.
+3. Download `Loadout-Lab-1.0.0.jar` from the [v1.0.0 release](https://github.com/santoskarlde-ops/Loadout-Labs/releases/tag/v1.0.0) after the build is complete and the release is published.
 4. Place the Loadout Lab JAR in your Minecraft `mods` folder.
 5. Launch the game, hold a TaCZ weapon, and use TaCZ's refit key.
 
