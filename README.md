@@ -111,7 +111,7 @@ Check [CHANGELOG.md](CHANGELOG.md) for version-specific changes and caveats.
 
 ## Contributing
 
-Bug reports and pull requests are welcome:
+See [CONTRIBUTING.md](CONTRIBUTING.md) for build requirements and contribution guidelines. Bug reports and pull requests are welcome:
 
 https://github.com/santoskarlde-ops/Loadout-Labs
 
@@ -131,4 +131,4 @@ When contributing:
 
 ## License
 
-This project is intended to be licensed under the MIT License. See [LICENSE](LICENSE) when the license file is present in the repository.
+Loadout Lab is licensed under the [MIT License](LICENSE). The license applies to the original project code and documentation. Third-party dependencies and any externally supplied assets remain under their own licenses.
