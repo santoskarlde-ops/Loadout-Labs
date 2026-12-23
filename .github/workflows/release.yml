@@ -34,6 +34,7 @@ jobs:
           set -eu
           mkdir -p project
           unzip -q Loadout-Lab-1.0.0-source.zip -d project
+          cp LICENSE CONTRIBUTING.md project/
           python3 patches/fix-gsdraw-rect.py project
           chmod +x project/gradlew
 
