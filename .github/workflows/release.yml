@@ -5,7 +5,7 @@ on:
     branches:
       - main
     paths:
-      - "source/BUILD_READY"
+      - "Loadout-Lab-1.0.0-source.zip"
   workflow_dispatch:
 
 permissions:
@@ -30,9 +30,8 @@ jobs:
       - name: Reassemble source project
         run: |
           set -eu
-          cat source/payload-*.b64 | base64 --decode > source/Loadout-Lab-1.0.0-source.zip
           mkdir -p project
-          unzip -q source/Loadout-Lab-1.0.0-source.zip -d project
+          unzip -q Loadout-Lab-1.0.0-source.zip -d project
           chmod +x project/gradlew
 
       - name: Run standalone checks
@@ -52,7 +51,7 @@ jobs:
           test -n "$JAR"
           mkdir -p release
           cp "$JAR" release/Loadout-Lab-1.0.0.jar
-          cp source/Loadout-Lab-1.0.0-source.zip release/Loadout-Lab-1.0.0-source.zip
+          cp Loadout-Lab-1.0.0-source.zip release/Loadout-Lab-1.0.0-source.zip
           ls -lh release/
 
       - name: Upload build artifact
