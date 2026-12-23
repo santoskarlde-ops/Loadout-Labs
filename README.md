@@ -71,34 +71,31 @@ Most options are also available through the mod's Config button in the Minecraft
 
 ## Building from source
 
-### Requirements
+The [v1.0.0 GitHub Release](https://github.com/santoskarlde-ops/Loadout-Labs/releases/tag/v1.0.0) will include both the compiled mod JAR and the complete source ZIP.
 
-- JDK 17
-- Internet access on the first build so Gradle can download the required Gradle and ForgeGradle dependencies
+To build locally:
 
-### Build
+1. Download and extract `Loadout-Lab-1.0.0-source.zip` from the release.
+2. Install JDK 17.
+3. Open a terminal in the extracted project directory and run:
 
 ```bash
-git clone https://github.com/santoskarlde-ops/Loadout-Labs.git
-cd Loadout-Labs
 chmod +x gradlew
 ./gradlew clean build --no-daemon
 ```
 
-The built mod JAR is written to `build/libs/`.
-
-The project includes a TaCZ JAR under `libs/` for compilation against the TaCZ API. It is a compile-time dependency and must not be redistributed as part of Loadout Lab releases. You must have the required TaCZ version separately to run the mod.
+The output JAR is written to `build/libs/`. Gradle downloads the TaCZ 1.2.0 hotfix compile-time dependency from [Curse Maven](https://www.curseforge.com/minecraft/mc-mods/timeless-and-classics-zero/files/9623132); it is not bundled inside Loadout Lab. Install TaCZ separately in Minecraft.
 
 ### Development checks
 
-The repository includes standalone Java test harnesses under `devtools/`. These are separate from the ForgeGradle build.
+The project includes standalone Java test harnesses under `devtools/`.
 
 ```bash
 sh devtools/run-all.sh
-sh devtools/compile-check.sh
+TAZ_COMPILE_JAR=/path/to/tacz-forge-1.20.1-1.2.0-hotfix.jar sh devtools/compile-check.sh
 ```
 
-These checks do not replace a full ForgeGradle build or in-game testing. Some features and recent UI changes are marked in the changelog as not yet confirmed in game.
+The compile-check script needs a local TaCZ JAR path. These checks do not replace a full ForgeGradle build or in-game testing.
 
 ## Compatibility and known limitations
 
