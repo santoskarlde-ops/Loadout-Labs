@@ -6,6 +6,8 @@ on:
       - main
     paths:
       - "Loadout-Lab-1.0.0-source.zip"
+      - ".github/workflows/release.yml"
+      - "patches/fix-gsdraw-rect.py"
   workflow_dispatch:
 
 permissions:
@@ -32,6 +34,7 @@ jobs:
           set -eu
           mkdir -p project
           unzip -q Loadout-Lab-1.0.0-source.zip -d project
+          python3 patches/fix-gsdraw-rect.py project
           chmod +x project/gradlew
 
       - name: Run standalone checks
@@ -51,6 +54,7 @@ jobs:
           test -n "$JAR"
           mkdir -p release
           cp "$JAR" release/Loadout-Lab-1.0.0.jar
+          (cd project && zip -qr ../Loadout-Lab-1.0.0-source.zip . -x 'build/*' '.gradle/*' 'run/*' 'logs/*' 'crash-reports/*')
           cp Loadout-Lab-1.0.0-source.zip release/Loadout-Lab-1.0.0-source.zip
           ls -lh release/
 
