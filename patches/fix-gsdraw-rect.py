@@ -1,23 +1,18 @@
 #!/usr/bin/env python3
-"""Apply the verified 1.0.0 compile fix to the unpacked source bundle."""
+"""Adapt GsDraw.spotlight to the existing shared GunsmithLayout.Rect type."""
 from pathlib import Path
 import sys
 
 root = Path(sys.argv[1] if len(sys.argv) > 1 else ".")
 source = root / "src/main/java/com/taczattachmentscreenrevamp/client/widget/GsDraw.java"
-text = source.read_text(encoding="utf-8")
-marker = "    private GsDraw() {}\n"
-record = """    private GsDraw() {}
+content = source.read_text(encoding="utf-8")
+import_statement = "import com.taczattachmentscreenrevamp.client.screen.GunsmithLayout.Rect;\n"
+anchor = "import com.taczattachmentscreenrevamp.client.screen.GunsmithColors;\n"
 
-    /** Integer GUI rectangle used by the spotlight drawing helper. */
-    public record Rect(int x, int y, int w, int h) {
-        public int right() { return x + w; }
-        public int bottom() { return y + h; }
-    }
-"""
-if "public record Rect(int x, int y, int w, int h)" not in text:
-    if marker not in text:
-        raise SystemExit("Expected GsDraw insertion point was not found; refusing to modify source.")
-    text = text.replace(marker, record, 1)
-    source.write_text(text, encoding="utf-8")
-print("GsDraw.Rect compile fix applied.")
+if import_statement not in content:
+    if anchor not in content:
+        raise SystemExit("Expected GunsmithColors import was not found; refusing to modify source.")
+    content = content.replace(anchor, anchor + import_statement, 1)
+    source.write_text(content, encoding="utf-8")
+
+print("GsDraw now uses the shared GunsmithLayout.Rect type.")
