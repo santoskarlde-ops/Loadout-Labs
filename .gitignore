@@ -28,5 +28,6 @@ Desktop.ini
 
 # Local archives and temporary files
 *.zip
+!Loadout-Lab-1.0.0-source.zip
 *.tmp
 *.bak
