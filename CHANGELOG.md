@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.42
+
+- Gunsmith Tablet: a held, craftable tablet with crafting for every gun pack, search and a ready-to-craft list.
+- Loadouts of the whole kit, including Curios slots, with an editor and per-world sharing.
+- Faster drawing of long loadout lists, a memory leak fixed, and layout fixes for small windows.
+- Multiplayer now needs the mod on the server and on every client.
+
 ## 1.0.0 — Initial release
 
 Loadout Lab replaces the default TaCZ weapon refit interface with a Gunsmith-style customization experience.

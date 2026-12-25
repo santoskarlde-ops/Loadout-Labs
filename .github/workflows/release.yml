@@ -1,13 +1,12 @@
-name: Build and publish Loadout Lab 1.0.0
+name: Build and publish Loadout Lab 1.0.42
 
 on:
   push:
     branches:
       - main
     paths:
-      - "Loadout-Lab-1.0.0-source.zip"
+      - "Loadout-Lab-1.0.42-source.zip"
       - ".github/workflows/release.yml"
-      - "patches/fix-gsdraw-rect.py"
   workflow_dispatch:
 
 permissions:
@@ -33,9 +32,8 @@ jobs:
         run: |
           set -eu
           mkdir -p project
-          unzip -q Loadout-Lab-1.0.0-source.zip -d project
+          unzip -q Loadout-Lab-1.0.42-source.zip -d project
           cp LICENSE CONTRIBUTING.md project/
-          python3 patches/fix-gsdraw-rect.py project
           chmod +x project/gradlew
 
       - name: Run standalone checks
@@ -54,25 +52,25 @@ jobs:
           JAR="$(find project/build/libs -maxdepth 1 -type f -name '*.jar' ! -name '*-sources.jar' -print -quit)"
           test -n "$JAR"
           mkdir -p release
-          cp "$JAR" release/Loadout-Lab-1.0.0.jar
-          (cd project && zip -qr ../Loadout-Lab-1.0.0-source.zip . -x 'build/*' '.gradle/*' 'run/*' 'logs/*' 'crash-reports/*')
-          cp Loadout-Lab-1.0.0-source.zip release/Loadout-Lab-1.0.0-source.zip
+          cp "$JAR" release/Loadout-Lab-1.0.42.jar
+          (cd project && zip -qr ../Loadout-Lab-1.0.42-source.zip . -x 'build/*' '.gradle/*' 'run/*' 'logs/*' 'crash-reports/*')
+          cp Loadout-Lab-1.0.42-source.zip release/Loadout-Lab-1.0.42-source.zip
           ls -lh release/
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Loadout-Lab-1.0.0
+          name: Loadout-Lab-1.0.42
           path: release/*
           if-no-files-found: error
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0
+          tag_name: v1.0.42
           target_commitish: main
-          name: Loadout Lab 1.0.0
-          body_path: RELEASE_NOTES_v1.0.0.md
+          name: Loadout Lab 1.0.42
+          body_path: RELEASE_NOTES_v1.0.42.md
           files: release/*
           fail_on_unmatched_files: true
           make_latest: true

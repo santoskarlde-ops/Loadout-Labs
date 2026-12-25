@@ -7,14 +7,17 @@ A Gunsmith-style interface replacement for the TaCZ weapon refit screen. Loadout
 ![Java](https://img.shields.io/badge/Java-17-blue)
 ![License](https://img.shields.io/badge/License-MIT-lightgrey)
 
-**Current version:** 1.0.0
+**Current version:** 1.0.42
 
-Loadout Lab is a client-side mod. TaCZ 1.2.0 or newer is required. The mod is optional on servers; installing it on both client and server enables supported camo sharing between players who have the mod.
+TaCZ 1.2.0 or newer is required. Loadout Lab adds the Gunsmith Tablet item, so in multiplayer both the server and every client need the mod.
 
 > Loadout Lab is an unofficial fan project. It is not affiliated with, endorsed by, or sponsored by Activision Publishing, Inc., TiMi Studio Group, or the TaCZ team. Call of Duty and Call of Duty: Mobile are trademarks of Activision Publishing, Inc. All other trademarks belong to their respective owners.
 
 ## Features
 
+- **Gunsmith Tablet:** A held, craftable tablet (iron ingots around a glass pane, redstone at the bottom) that crafts from every installed gun pack's gunsmith table, with search and a ready-to-craft list. Recipes and costs are TaCZ's.
+- **Kit loadouts:** Save the whole kit (hotbar, bag, off hand, armor and Curios slots), edit it, and equip it from the items you carry. Nothing is created.
+- **Shared loadouts:** Share loadouts with other players in the same world.
 - **Gunsmith interface:** Replaces TaCZ's refit screen with a 3D weapon preview, attachment slots, attachment picker, stats panel, and details panel. The original TaCZ screen can be restored in the config.
 - **Preview before installing:** Recommended builds and blueprints are previewed first. Your actual weapon is changed only when you press **INSTALL**. Closing or cancelling the preview discards the draft.
 - **Attachment management:** Shows installed and compatible attachments by slot, with attachment icons and stat comparisons.
@@ -36,16 +39,17 @@ Loadout Lab is a client-side mod. TaCZ 1.2.0 or newer is required. The mod is op
 | Java | 17 |
 | TaCZ | 1.2.0 or newer |
 | LR Tactical | Optional |
+| Curios | Optional |
 
 ## Installation
 
 1. Install Minecraft 1.20.1 with Forge 47.x.
 2. Install TaCZ 1.2.0 or newer.
-3. Download `Loadout-Lab-1.0.0.jar` from the [v1.0.0 release](https://github.com/santoskarlde-ops/Loadout-Labs/releases/tag/v1.0.0) after the build is complete and the release is published.
+3. Download `Loadout-Lab-1.0.42.jar` from the [v1.0.42 release](https://github.com/santoskarlde-ops/Loadout-Labs/releases/tag/v1.0.42) after the build is complete and the release is published.
 4. Place the Loadout Lab JAR in your Minecraft `mods` folder.
 5. Launch the game, hold a TaCZ weapon, and use TaCZ's refit key.
 
-For shared camos, install Loadout Lab and TaCZ on the server as well. Server installation is otherwise optional.
+In multiplayer, install Loadout Lab and TaCZ on the server as well.
 
 ## Usage
 
@@ -71,11 +75,11 @@ Most options are also available through the mod's Config button in the Minecraft
 
 ## Building from source
 
-The [v1.0.0 GitHub Release](https://github.com/santoskarlde-ops/Loadout-Labs/releases/tag/v1.0.0) will include both the compiled mod JAR and the complete source ZIP.
+The [v1.0.42 GitHub Release](https://github.com/santoskarlde-ops/Loadout-Labs/releases/tag/v1.0.42) will include both the compiled mod JAR and the complete source ZIP.
 
 To build locally:
 
-1. Download and extract `Loadout-Lab-1.0.0-source.zip` from the release.
+1. Download and extract `Loadout-Lab-1.0.42-source.zip` from the release.
 2. Install JDK 17.
 3. Open a terminal in the extracted project directory and run:
 
@@ -84,7 +88,7 @@ chmod +x gradlew
 ./gradlew clean build --no-daemon
 ```
 
-The output JAR is written to `build/libs/`. Gradle downloads the TaCZ 1.2.0 hotfix compile-time dependency from [Curse Maven](https://www.curseforge.com/minecraft/mc-mods/timeless-and-classics-zero/files/9623132); it is not bundled inside Loadout Lab. Install TaCZ separately in Minecraft.
+The output JAR is written to `build/libs/`. Gradle downloads the compile-time dependencies (TaCZ 1.2.0 hotfix from [Curse Maven](https://www.curseforge.com/minecraft/mc-mods/timeless-and-classics-zero/files/9623132), Curios from its own Maven); neither is bundled inside Loadout Lab. Install TaCZ separately in Minecraft.
 
 ### Development checks
 
